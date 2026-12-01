@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel Privado — Taller de Motocicletas Charly</title>
+
+    <!-- Bootstrap 5 & Font Awesome -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-dark: #0d1117;
+        --bg-card: #161d26;
+        --bg-surface: #212b38;
+        --accent: #f97316;
+        --accent-hover: #ea580c;
+        --success: #22c55e;
+        --danger: #ef4444;
+        --text-main: #f3f6fa;
+        --text-muted: #9aa7b8;
+        --border-subtle: rgba(255, 255, 255, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        min-height: 100vh;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .brand-font {
+        font-family: "Chakra Petch", sans-serif;
+      }
+
+      .brand-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #c2410c);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.25rem;
+      }
+
+      .panel-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 18px;
+        padding: 1.5rem;
+      }
+
+      .btn-accent {
+        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+        border: none;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 10px;
+      }
+
+      .btn-accent:hover {
+        color: #fff;
+        opacity: 0.95;
+      }
+
+      .form-control-dark,
+      .form-select-dark {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        border-radius: 10px;
+      }
+
+      .form-control-dark:focus,
+      .form-select-dark:focus {
+        background-color: #263241;
+        border-color: var(--accent);
+        color: #fff;
+        box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.22);
+      }
+
+      .admin-tab-btn {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        border-radius: 10px;
+        padding: 0.6rem 1rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.16s;
+      }
+
+      .admin-tab-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .admin-day-card {
+        background: var(--bg-surface);
+        border: 1.5px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 0.95rem;
+        transition: all 0.18s;
+      }
+
+      .admin-day-card.closed-day {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.45);
+      }
+
+      .admin-slot-chip {
+        border-radius: 8px;
+        padding: 0.42rem 0.68rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .admin-slot-chip.open {
+        background: rgba(34, 197, 94, 0.16);
+        border-color: rgba(34, 197, 94, 0.45);
+        color: #86efac;
+      }
+
+      .admin-slot-chip.closed {
+        background: rgba(239, 68, 68, 0.18);
+        border-color: rgba(239, 68, 68, 0.5);
+        color: #fca5a5;
+        text-decoration: line-through;
+      }
+
+      .appt-item {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 1rem;
+      }
+
+      .badge-pendiente {
+        background: rgba(234, 179, 8, 0.18);
+        color: #fde047;
+        border: 1px solid rgba(234, 179, 8, 0.4);
+      }
+
+      .badge-confirmada {
+        background: rgba(34, 197, 94, 0.18);
+        color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+      }
+
+      .badge-completada {
+        background: rgba(56, 189, 248, 0.18);
+        color: #7dd3fc;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+      }
+
+      .badge-cancelada {
+        background: rgba(239, 68, 68, 0.18);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <nav
+      class="py-3 border-bottom border-secondary border-opacity-25"
+      style="background: #111720"
+    >
+      <div
+        class="container d-flex flex-wrap align-items-center justify-content-between gap-2"
+      >
+        <div class="d-flex align-items-center gap-2">
+          <span class="brand-badge"><i class="fas fa-tools"></i></span>
+          <div>
+            <strong class="brand-font fs-5 d-block"
+              >PANEL PRIVADO —
+              <span style="color: var(--accent)">TALLER CHARLY</span></strong
+            >
+            <span class="small text-secondary" id="cloudSyncStatus"
+              >Conectando con la agenda en línea...</span
+            >
+          </div>
+        </div>
+        <a
+          href="./index.html"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm btn-outline-light"
+        >
+          <i class="fas fa-external-link-alt me-1"></i> Ver Página Pública
+        </a>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <div
+        id="firebaseConfigAlert"
+        class="alert alert-warning small d-none mb-4"
+      >
+        <i class="fas fa-exclamation-triangle me-1"></i>
+        <strong>Falta conectar Firebase:</strong> Pegue su URL de Firebase en
+        <code>FIREBASE_DB_URL</code> dentro de <code>panel-charly.html</code> y
+        <code>index.html</code>.
+      </div>
+
+      <!-- PANTALLA DE PIN -->
+      <div
+        id="ownerPinGate"
+        class="panel-card mx-auto my-4 text-center"
+        style="max-width: 400px"
+      >
+        <div class="brand-badge mx-auto mb-3">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h2 class="h4 fw-bold">Acceso Exclusivo de Charly</h2>
+        <p class="small text-secondary">
+          Ingrese su PIN para administrar citas y marcar fechas o turnos no
+          disponibles en vivo.
+        </p>
+        <input
+          type="password"
+          id="ownerPinInput"
+          maxlength="8"
+          class="form-control form-control-dark text-center fs-4 fw-bold mb-3"
+          placeholder="••••"
+          onkeyup="if (event.key === 'Enter') verifyOwnerPin();"
+        />
+        <button
+          type="button"
+          class="btn btn-accent w-100 py-2"
+          onclick="verifyOwnerPin()"
+        >
+          Ingresar al Panel
+        </button>
+        <div id="pinErrorMsg" class="text-danger small mt-2 d-none">
+          PIN incorrecto. Intente de nuevo.
+        </div>
+        <div class="text-secondary mt-3" style="font-size: 0.78rem">
+          PIN inicial por defecto: <strong>1994</strong>
+        </div>
+      </div>
+
+      <!-- DASHBOARD DESBLOQUEADO -->
+      <div id="ownerDashboardContent" class="d-none">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"
+        >
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="admin-tab-btn active"
+              id="tabBtnAvail"
+              onclick="switchAdminTab('avail')"
+            >
+              <i class="fas fa-calendar-times me-1"></i> Marcar Fechas No
+              Disponibles
+            </button>
+            <button
+              type="button"
+              class="admin-tab-btn"
+              id="tabBtnAppts"
+              onclick="switchAdminTab('appts')"
+            >
+              <i class="fas fa-clipboard-list me-1"></i> Citas Agendadas (<span
+                id="apptCountBadge"
+                >0</span
+              >)
+            </button>
+            <button
+              type="button"
+              class="admin-tab-btn"
+              id="tabBtnSettings"
+              onclick="switchAdminTab('settings')"
+            >
+              <i class="fas fa-sliders-h me-1"></i> Horarios y PIN
+            </button>
+          </div>
+          <div class="d-flex gap-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-info"
+              onclick="syncFromCloud(true)"
+            >
+              <i class="fas fa-sync-alt me-1"></i> Actualizar
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger"
+              onclick="lockOwnerPanel()"
+            >
+              <i class="fas fa-sign-out-alt me-1"></i> Salir
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: CALENDARIO VISUAL 14 DÍAS -->
+        <div id="adminTabAvail" class="panel-card">
+          <div class="alert alert-info py-2 px-3 small mb-3">
+            <i class="fas fa-bolt me-1"></i>
+            <strong>Actualización automática en línea:</strong> Todo lo que
+            bloquee aquí se refleja de inmediato en la página pública de los
+            clientes. Toque <strong>"Cerrar día"</strong> para bloquear toda la
+            fecha, o toque una hora puntual (<strong
+              >8:00 AM, 10:00 AM, 1:00 PM, 3:00 PM</strong
+            >).
+          </div>
+
+          <h5 class="fw-bold text-warning mb-3">
+            Agenda de los Próximos 14 Días (Se renueva automáticamente cada día)
+          </h5>
+          <div class="row g-3" id="visualOwnerCalendarGrid"></div>
+        </div>
+
+        <!-- TAB 2: CITAS AGENDADAS -->
+        <div id="adminTabAppts" class="panel-card d-none">
+          <div class="row g-2 align-items-center mb-3">
+            <div class="col-md-4">
+              <select
+                id="adminStatusFilter"
+                class="form-select form-select-dark form-select-sm"
+                onchange="renderAdminAppointments()"
+              >
+                <option value="TODAS">Todas las citas</option>
+                <option value="PENDIENTE">Pendientes de confirmar</option>
+                <option value="CONFIRMADA">Confirmadas</option>
+                <option value="COMPLETADA">Completadas</option>
+                <option value="CANCELADA">Canceladas</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <input
+                type="date"
+                id="adminDateFilter"
+                class="form-control form-control-dark form-control-sm"
+                onchange="renderAdminAppointments()"
+              />
+            </div>
+            <div class="col-md-4 text-md-end">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-light"
+                onclick="
+                  document.getElementById('adminDateFilter').value = '';
+                  renderAdminAppointments();
+                "
+              >
+                Ver todas las fechas
+              </button>
+            </div>
+          </div>
+
+          <!-- Registrar cita directa -->
+          <details
+            class="mb-3 p-3 rounded-3"
+            style="background: #10161f; border: 1px solid var(--border-subtle)"
+          >
+            <summary class="small fw-bold text-warning" style="cursor: pointer">
+              <i class="fas fa-plus-circle me-1"></i> Registrar cita recibida
+              por llamada o en el taller
+            </summary>
+            <div class="row g-2 mt-2">
+              <div class="col-sm-4">
+                <input
+                  type="text"
+                  id="walkinName"
+                  class="form-control form-control-dark form-control-sm"
+                  placeholder="Nombre del cliente"
+                />
+              </div>
+              <div class="col-sm-4">
+                <input
+                  type="text"
+                  id="walkinPhone"
+                  class="form-control form-control-dark form-control-sm"
+                  placeholder="Teléfono (ej. 8888-8888)"
+                />
+              </div>
+              <div class="col-sm-4">
+                <input
+                  type="text"
+                  id="walkinBike"
+                  class="form-control form-control-dark form-control-sm"
+                  placeholder="Moto / Cuadraciclo"
+                />
+              </div>
+              <div class="col-sm-4">
+                <input
+                  type="date"
+                  id="walkinDate"
+                  class="form-control form-control-dark form-control-sm"
+                />
+              </div>
+              <div class="col-sm-4">
+                <select
+                  id="walkinTime"
+                  class="form-select form-select-dark form-select-sm"
+                ></select>
+              </div>
+              <div class="col-sm-4">
+                <button
+                  type="button"
+                  class="btn btn-success btn-sm w-100 fw-bold"
+                  onclick="addWalkinAppointment()"
+                >
+                  Guardar como Confirmada
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <div
+            id="adminAppointmentsList"
+            class="d-flex flex-column gap-3"
+          ></div>
+        </div>
+
+        <!-- TAB 3: HORARIOS HABITUALES Y PIN -->
+        <div id="adminTabSettings" class="panel-card d-none">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h6 class="fw-bold text-warning mb-2">
+                Días fijos de atención semanal
+              </h6>
+              <div id="workDaysEditor" class="d-flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="col-md-6">
+              <h6 class="fw-bold text-warning mb-2">
+                Turnos diarios habituales
+              </h6>
+              <div class="input-group input-group-sm mb-2">
+                <input
+                  type="text"
+                  id="newSlotInput"
+                  class="form-control form-control-dark"
+                  placeholder="Ej. 4:30 PM"
+                />
+                <button
+                  type="button"
+                  class="btn btn-accent"
+                  onclick="addCustomSlot()"
+                >
+                  Agregar Hora
+                </button>
+              </div>
+              <div id="slotsEditorList" class="d-flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="col-12">
+              <hr class="border-secondary border-opacity-25" />
+              <div class="row align-items-center g-2">
+                <div class="col-md-7">
+                  <strong class="small text-white d-block"
+                    >Cambiar PIN de seguridad del panel</strong
+                  >
+                  <span class="text-secondary" style="font-size: 0.78rem"
+                    >Se guarda en línea para todos sus dispositivos.</span
+                  >
+                </div>
+                <div class="col-md-5">
+                  <div class="input-group input-group-sm">
+                    <input
+                      type="text"
+                      id="newOwnerPinInput"
+                      maxlength="8"
+                      class="form-control form-control-dark"
+                      placeholder="Nuevo PIN (ej. 2026)"
+                    />
+                    <button
+                      type="button"
+                      class="btn btn-outline-light"
+                      onclick="updateOwnerPin()"
+                    >
+                      Guardar PIN
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // =========================================================================
+      // PEGUE AQUÍ LA MISMA URL DE FIREBASE REALTIME DATABASE QUE EN index.html
+      // =========================================================================
+      const FIREBASE_DB_URL =
+        "https://taller-charly-default-rtdb.firebaseio.com";
+
+      const FALLBACK_STORAGE = {
+        APPTS: "charly_live_appts_fallback",
+        CONFIG: "charly_live_config_fallback",
+        PIN: "charly_live_pin_fallback",
+      };
+
+      const DAY_NAMES = [
+        "Domingo",
+        "Lunes",
+        "Martes",
+        "Miércoles",
+        "Jueves",
+        "Viernes",
+        "Sábado",
+      ];
+      const MONTH_SHORT = [
+        "Ene",
+        "Feb",
+        "Mar",
+        "Abr",
+        "May",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dic",
+      ];
+
+      const DEFAULT_CONFIG = {
+        workDays: [1, 2, 3, 4, 5, 6],
+        slots: ["8:00 AM", "10:00 AM", "1:00 PM", "3:00 PM"],
+        blocked: [],
+      };
+
+      let config = structuredClone(DEFAULT_CONFIG);
+      let appointments = [];
+      let cloudPin = "1994";
+      let ownerUnlocked = false;
+
+      function isFirebaseConfigured() {
+        return (
+          FIREBASE_DB_URL &&
+          FIREBASE_DB_URL.startsWith("https://") &&
+          !FIREBASE_DB_URL.includes("PEGA_AQUI")
+        );
+      }
+
+      function cleanDbUrl() {
+        return FIREBASE_DB_URL.replace(/\/+$/, "");
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!isFirebaseConfigured()) {
+          document
+            .getElementById("firebaseConfigAlert")
+            .classList.remove("d-none");
+        }
+        await syncFromCloud();
+        setInterval(() => {
+          if (ownerUnlocked) syncFromCloud();
+        }, 12000);
+      });
+
+      async function syncFromCloud(manual = false) {
+        const statusEl = document.getElementById("cloudSyncStatus");
+        if (manual) statusEl.textContent = "Actualizando datos...";
+
+        if (isFirebaseConfigured()) {
+          try {
+            const [cfgRes, apptsRes, pinRes] = await Promise.all([
+              fetch(`${cleanDbUrl()}/config.json`),
+              fetch(`${cleanDbUrl()}/appointments.json`),
+              fetch(`${cleanDbUrl()}/ownerPin.json`),
+            ]);
+            const cloudCfg = await cfgRes.json();
+            const cloudAppts = await apptsRes.json();
+            const fetchedPin = await pinRes.json();
+
+            if (cloudCfg && Array.isArray(cloudCfg.workDays)) {
+              config = {
+                workDays: cloudCfg.workDays,
+                slots: Array.isArray(cloudCfg.slots)
+                  ? cloudCfg.slots
+                  : DEFAULT_CONFIG.slots,
+                blocked: Array.isArray(cloudCfg.blocked)
+                  ? cloudCfg.blocked
+                  : [],
+              };
+            }
+
+            if (cloudAppts && typeof cloudAppts === "object") {
+              appointments = Object.values(cloudAppts)
+                .filter(Boolean)
+                .sort((a, b) =>
+                  (b.createdAt || "").localeCompare(a.createdAt || ""),
+                );
+            } else {
+              appointments = [];
+            }
+
+            if (fetchedPin) cloudPin = String(fetchedPin);
+            statusEl.innerHTML =
+              '<span class="text-success"><i class="fas fa-circle me-1" style="font-size:0.55rem;"></i>Conectado en vivo</span>';
+          } catch (err) {
+            statusEl.innerHTML =
+              '<span class="text-danger">Error de conexión con Firebase</span>';
+          }
+        } else {
+          const localCfg = localStorage.getItem(FALLBACK_STORAGE.CONFIG);
+          const localAppts = localStorage.getItem(FALLBACK_STORAGE.APPTS);
+          const localPin = localStorage.getItem(FALLBACK_STORAGE.PIN);
+          if (localCfg) config = { ...DEFAULT_CONFIG, ...JSON.parse(localCfg) };
+          if (localAppts) appointments = JSON.parse(localAppts);
+          if (localPin) cloudPin = localPin;
+          statusEl.textContent = "Modo local (sin URL de Firebase)";
+        }
+
+        if (ownerUnlocked) {
+          refreshDashboardViews();
+        }
+      }
+
+      async function saveConfigToCloud() {
+        const todayIso = formatIsoDate(new Date());
+        config.blocked = config.blocked.filter((b) => b.date >= todayIso);
+
+        if (isFirebaseConfigured()) {
+          await fetch(`${cleanDbUrl()}/config.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(config),
+          });
+        } else {
+          localStorage.setItem(FALLBACK_STORAGE.CONFIG, JSON.stringify(config));
+        }
+        refreshDashboardViews();
+      }
+
+      // =========================================================================
+      // AUTENTICACIÓN POR PIN
+      // =========================================================================
+      function verifyOwnerPin() {
+        const entered = document.getElementById("ownerPinInput").value.trim();
+        if (entered === cloudPin) {
+          ownerUnlocked = true;
+          document.getElementById("ownerPinGate").classList.add("d-none");
+          document
+            .getElementById("ownerDashboardContent")
+            .classList.remove("d-none");
+          refreshDashboardViews();
+        } else {
+          document.getElementById("pinErrorMsg").classList.remove("d-none");
+        }
+      }
+
+      function lockOwnerPanel() {
+        ownerUnlocked = false;
+        document.getElementById("ownerPinInput").value = "";
+        document.getElementById("pinErrorMsg").classList.add("d-none");
+        document.getElementById("ownerPinGate").classList.remove("d-none");
+        document
+          .getElementById("ownerDashboardContent")
+          .classList.add("d-none");
+      }
+
+      function switchAdminTab(tab) {
+        ["avail", "appts", "settings"].forEach((t) => {
+          document
+            .getElementById("adminTab" + t.charAt(0).toUpperCase() + t.slice(1))
+            .classList.toggle("d-none", t !== tab);
+          document
+            .getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1))
+            .classList.toggle("active", t === tab);
+        });
+      }
+
+      function refreshDashboardViews() {
+        updateApptBadge();
+        renderVisualOwnerCalendar();
+        renderAdminAppointments();
+        renderAvailabilityEditors();
+        populateWalkinSelects();
+      }
+
+      function formatIsoDate(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatFriendlyDate(isoStr) {
+        const [y, m, d] = isoStr.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        return `${DAY_NAMES[dt.getDay()]} ${d} ${MONTH_SHORT[m - 1]}`;
+      }
+
+      function getNext14Days() {
+        const list = [];
+        const today = new Date();
+        for (let i = 0; i < 14; i++) {
+          const dt = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate() + i,
+          );
+          list.push({
+            iso: formatIsoDate(dt),
+            dow: dt.getDay(),
+            isToday: i === 0,
+          });
+        }
+        return list;
+      }
+
+      // =========================================================================
+      // CALENDARIO VISUAL DE 14 DÍAS (BLOQUEAR DÍAS Y HORAS EN VIVO)
+      // =========================================================================
+      function renderVisualOwnerCalendar() {
+        const grid = document.getElementById("visualOwnerCalendarGrid");
+        const days = getNext14Days();
+
+        grid.innerHTML = days
+          .map((item) => {
+            const weeklyClosed = !config.workDays.includes(item.dow);
+            const fullDayBlock = config.blocked.find(
+              (b) => b.date === item.iso && b.time === "ALL",
+            );
+            const isClosed = weeklyClosed || Boolean(fullDayBlock);
+
+            const slotChipsHtml = config.slots
+              .map((timeStr) => {
+                const slotBlocked =
+                  isClosed ||
+                  config.blocked.some(
+                    (b) => b.date === item.iso && b.time === timeStr,
+                  );
+                const bookedAppt = appointments.find(
+                  (a) =>
+                    a.date === item.iso &&
+                    a.time === timeStr &&
+                    (a.status === "PENDIENTE" || a.status === "CONFIRMADA"),
+                );
+
+                return `
+              <button type="button"
+                class="admin-slot-chip ${slotBlocked ? "closed" : "open"}"
+                ${weeklyClosed || fullDayBlock ? "disabled" : ""}
+                onclick="toggleSingleSlotBlock('${item.iso}', '${timeStr}')"
+                title="${bookedAppt ? "Cita de " + escapeHtml(bookedAppt.name) : "Clic para bloquear/liberar"}">
+                ${timeStr}${bookedAppt ? " • Cita" : ""}
+              </button>
+            `;
+              })
+              .join("");
+
+            return `
+            <div class="col-md-6 col-lg-4">
+              <div class="admin-day-card ${isClosed ? "closed-day" : ""}">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div>
+                    <strong class="text-white d-block">${item.isToday ? "Hoy — " : ""}${formatFriendlyDate(item.iso)}</strong>
+                    <span style="font-size:0.74rem;" class="${isClosed ? "text-danger fw-bold" : "text-success"}">
+                      ${weeklyClosed ? "Día libre semanal" : fullDayBlock ? "Cerrado manualmente" : "Abierto"}
+                    </span>
+                  </div>
+                  ${
+                    weeklyClosed
+                      ? ""
+                      : `
+                    <button type="button"
+                      class="btn btn-sm ${fullDayBlock ? "btn-success" : "btn-outline-danger"}"
+                      onclick="toggleFullDayBlock('${item.iso}')">
+                      ${fullDayBlock ? "Reabrir día" : "Cerrar día"}
+                    </button>
+                  `
+                  }
+                </div>
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                  ${slotChipsHtml}
+                </div>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+      }
+
+      async function toggleFullDayBlock(isoStr) {
+        const existingIdx = config.blocked.findIndex(
+          (b) => b.date === isoStr && b.time === "ALL",
+        );
+        if (existingIdx !== -1) {
+          config.blocked.splice(existingIdx, 1);
+        } else {
+          const note =
+            prompt(
+              'Motivo opcional para los clientes (ej. "Diligencia personal" o dejar vacío):',
+              "",
+            ) || "";
+          config.blocked = config.blocked.filter((b) => b.date !== isoStr);
+          config.blocked.push({ date: isoStr, time: "ALL", note: note.trim() });
+        }
+        await saveConfigToCloud();
+      }
+
+      async function toggleSingleSlotBlock(isoStr, timeStr) {
+        const existingIdx = config.blocked.findIndex(
+          (b) => b.date === isoStr && b.time === timeStr,
+        );
+        if (existingIdx !== -1) {
+          config.blocked.splice(existingIdx, 1);
+        } else {
+          config.blocked.push({ date: isoStr, time: timeStr });
+        }
+        await saveConfigToCloud();
+      }
+
+      // =========================================================================
+      // GESTIÓN DE CITAS EN LÍNEA
+      // =========================================================================
+      function updateApptBadge() {
+        const pendingCount = appointments.filter(
+          (a) => a.status === "PENDIENTE",
+        ).length;
+        document.getElementById("apptCountBadge").textContent =
+          pendingCount > 0 ? `${pendingCount} pend.` : appointments.length;
+      }
+
+      function populateWalkinSelects() {
+        const dateInput = document.getElementById("walkinDate");
+        if (!dateInput.value) dateInput.value = formatIsoDate(new Date());
+        document.getElementById("walkinTime").innerHTML = config.slots
+          .map((s) => `<option value="${s}">${s}</option>`)
+          .join("");
+      }
+
+      async function addWalkinAppointment() {
+        const name = document.getElementById("walkinName").value.trim();
+        const phone =
+          document.getElementById("walkinPhone").value.trim() || "8321-3420";
+        const bike =
+          document.getElementById("walkinBike").value.trim() || "Motocicleta";
+        const date = document.getElementById("walkinDate").value;
+        const time = document.getElementById("walkinTime").value;
+
+        if (!name || !date) {
+          alert("Ingrese el nombre del cliente y la fecha.");
+          return;
+        }
+
+        const appt = {
+          id: "CH-" + Math.floor(1000 + Math.random() * 9000),
+          createdAt: new Date().toISOString(),
+          vehicle: "Motocicleta",
+          service: "Cita Directa Taller",
+          date,
+          time,
+          name,
+          phone,
+          plate: "",
+          bike,
+          notes: "Registrada directamente por Charly",
+          status: "CONFIRMADA",
+        };
+
+        if (isFirebaseConfigured()) {
+          await fetch(`${cleanDbUrl()}/appointments/${appt.id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(appt),
+          });
+        } else {
+          appointments.unshift(appt);
+          localStorage.setItem(
+            FALLBACK_STORAGE.APPTS,
+            JSON.stringify(appointments),
+          );
+        }
+
+        document.getElementById("walkinName").value = "";
+        document.getElementById("walkinPhone").value = "";
+        document.getElementById("walkinBike").value = "";
+        await syncFromCloud();
+      }
+
+      function renderAdminAppointments() {
+        const container = document.getElementById("adminAppointmentsList");
+        const statusFilter = document.getElementById("adminStatusFilter").value;
+        const dateFilter = document.getElementById("adminDateFilter").value;
+
+        const filtered = appointments.filter((a) => {
+          const matchStatus =
+            statusFilter === "TODAS" || a.status === statusFilter;
+          const matchDate = !dateFilter || a.date === dateFilter;
+          return matchStatus && matchDate;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="text-center text-secondary py-4">No hay citas registradas con ese filtro.</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((appt) => {
+            const cleanPhone = appt.phone.replace(/\D/g, "");
+            const clientWaPhone = cleanPhone.startsWith("506")
+              ? cleanPhone
+              : "506" + cleanPhone;
+            const confirmMsg = `Hola ${appt.name}, le saluda Charly del *Taller de Motocicletas Charly*. Su cita (*${appt.id}*) para *${appt.service}* (${appt.bike}) quedó *CONFIRMADA* para el *${formatFriendlyDate(appt.date)} a las ${appt.time}*. ¡Le esperamos!`;
+            const clientWaLink = `https://wa.me/${clientWaPhone}?text=${encodeURIComponent(confirmMsg)}`;
+
+            return `
+            <div class="appt-item">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <span class="brand-font text-warning fw-bold me-2">#${appt.id}</span>
+                  <strong class="text-white">${escapeHtml(appt.name)}</strong>
+                  <span class="text-secondary small ms-2">(${escapeHtml(appt.phone)})</span>
+                </div>
+                <span class="badge badge-${appt.status.toLowerCase()} px-2 py-1">${appt.status}</span>
+              </div>
+
+              <div class="row g-2 small text-secondary mb-3">
+                <div class="col-sm-6">
+                  <i class="fas fa-motorcycle text-warning me-1"></i> <strong class="text-light">${escapeHtml(appt.vehicle)}:</strong> ${escapeHtml(appt.bike)} ${appt.plate ? `[${escapeHtml(appt.plate)}]` : ""}
+                </div>
+                <div class="col-sm-6">
+                  <i class="fas fa-calendar-check text-info me-1"></i> <strong class="text-light">${formatFriendlyDate(appt.date)} — ${appt.time}</strong>
+                </div>
+                <div class="col-12">
+                  <i class="fas fa-wrench text-success me-1"></i> ${escapeHtml(appt.service)} ${appt.notes ? `• <em>"${escapeHtml(appt.notes)}"</em>` : ""}
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                ${appt.status !== "CONFIRMADA" ? `<button type="button" class="btn btn-success btn-sm" onclick="changeApptStatus('${appt.id}', 'CONFIRMADA')"><i class="fas fa-check me-1"></i>Confirmar</button>` : ""}
+                <a href="${clientWaLink}" target="_blank" rel="noopener" class="btn btn-outline-success btn-sm"><i class="fab fa-whatsapp me-1"></i>Avisar al Cliente</a>
+                ${appt.status !== "COMPLETADA" ? `<button type="button" class="btn btn-outline-info btn-sm" onclick="changeApptStatus('${appt.id}', 'COMPLETADA')">Lista / Entregada</button>` : ""}
+                ${appt.status !== "CANCELADA" ? `<button type="button" class="btn btn-outline-danger btn-sm" onclick="changeApptStatus('${appt.id}', 'CANCELADA')">Cancelar</button>` : ""}
+                <button type="button" class="btn btn-outline-secondary btn-sm ms-auto" onclick="deleteAppt('${appt.id}')" title="Eliminar"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+      }
+
+      async function changeApptStatus(id, newStatus) {
+        if (isFirebaseConfigured()) {
+          await fetch(`${cleanDbUrl()}/appointments/${id}/status.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newStatus),
+          });
+        } else {
+          const idx = appointments.findIndex((a) => a.id === id);
+          if (idx !== -1) appointments[idx].status = newStatus;
+          localStorage.setItem(
+            FALLBACK_STORAGE.APPTS,
+            JSON.stringify(appointments),
+          );
+        }
+        await syncFromCloud();
+      }
+
+      async function deleteAppt(id) {
+        if (!confirm("¿Eliminar permanentemente esta boleta?")) return;
+        if (isFirebaseConfigured()) {
+          await fetch(`${cleanDbUrl()}/appointments/${id}.json`, {
+            method: "DELETE",
+          });
+        } else {
+          appointments = appointments.filter((a) => a.id !== id);
+          localStorage.setItem(
+            FALLBACK_STORAGE.APPTS,
+            JSON.stringify(appointments),
+          );
+        }
+        await syncFromCloud();
+      }
+
+      // =========================================================================
+      // HORARIOS HABITUALES Y PIN EN LÍNEA
+      // =========================================================================
+      function renderAvailabilityEditors() {
+        const daysContainer = document.getElementById("workDaysEditor");
+        daysContainer.innerHTML = DAY_NAMES.map((dayName, idx) => {
+          const checked = config.workDays.includes(idx);
+          return `
+            <label class="badge ${checked ? "bg-success" : "bg-secondary"} p-2 d-inline-flex align-items-center gap-2" style="cursor:pointer;">
+              <input type="checkbox" class="form-check-input m-0" ${checked ? "checked" : ""} onchange="toggleWorkDay(${idx}, this.checked)" />
+              <span>${dayName}</span>
+            </label>
+          `;
+        }).join("");
+
+        const slotsList = document.getElementById("slotsEditorList");
+        slotsList.innerHTML = config.slots
+          .map(
+            (slot, idx) => `
+          <span class="badge bg-dark border border-secondary d-inline-flex align-items-center gap-2 px-2 py-2">
+            ${slot}
+            <i class="fas fa-times text-danger" style="cursor:pointer;" onclick="removeSlot(${idx})"></i>
+          </span>
+        `,
+          )
+          .join("");
+      }
+
+      async function toggleWorkDay(dayIndex, isEnabled) {
+        if (isEnabled && !config.workDays.includes(dayIndex)) {
+          config.workDays.push(dayIndex);
+          config.workDays.sort((a, b) => a - b);
+        } else if (!isEnabled) {
+          config.workDays = config.workDays.filter((d) => d !== dayIndex);
+        }
+        await saveConfigToCloud();
+      }
+
+      async function addCustomSlot() {
+        const input = document.getElementById("newSlotInput");
+        const val = input.value.trim().toUpperCase();
+        if (!val) return;
+        if (!config.slots.includes(val)) {
+          config.slots.push(val);
+          await saveConfigToCloud();
+        }
+        input.value = "";
+      }
+
+      async function removeSlot(index) {
+        if (config.slots.length <= 1) {
+          alert("Debe mantener al menos un horario disponible.");
+          return;
+        }
+        config.slots.splice(index, 1);
+        await saveConfigToCloud();
+      }
+
+      async function updateOwnerPin() {
+        const newPin = document.getElementById("newOwnerPinInput").value.trim();
+        if (newPin.length < 4) {
+          alert("El PIN debe tener al menos 4 caracteres.");
+          return;
+        }
+        cloudPin = newPin;
+        if (isFirebaseConfigured()) {
+          await fetch(`${cleanDbUrl()}/ownerPin.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newPin),
+          });
+        } else {
+          localStorage.setItem(FALLBACK_STORAGE.PIN, newPin);
+        }
+        document.getElementById("newOwnerPinInput").value = "";
+        alert("PIN actualizado en línea correctamente.");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+    </script>
+  </body>
+</html>
